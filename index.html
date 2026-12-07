@@ -3799,7 +3799,7 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
       /* ===== Raindrop section (Deckz pattern) ===== */
       /* Favorite 20 (2026-09-26) in rank order, then the remaining deck keepers. */
       /* Pipeline totals, stamped by Trinity at each board publish: reviewed = live Trinity Reviewed count in Raindrop. */
-      var PIPELINE_STATS = { reviewed: 1246, updated: "2026-12-06" };
+      var PIPELINE_STATS = { reviewed: 1253, updated: "2026-12-06" };
       var RAINDROP_CARDS = [
  {
   "title": "doseedo — session suite, DAW project conversion",
@@ -9733,8 +9733,109 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
   "url": "https://github.com/heygen-com/hyperframes",
   "verdict": "KEEP — HeyGen's open-source AI video editor and framework: write HTML/CSS/JavaScript with seekable animations, render deterministic MP4. Made-with range: script-based editing of your own footage, animated captions, video remakes, launch videos from a website URL, faceless explainers, data-viz and map animations from catalog blocks, PR walkthroughs, 3D one-take trailers, kinetic type. Scale, live 2026-12-06: 96,739★, 9,209 forks, 8,679 commits, 705 releases, created 2026-03-10. Apache-2.0, metadata-confirmed. Entered Trinity Reviewed in October 2026 from its site record (hyperframes.dev) as a keeper ('very worth it — top pick', pre-rubric verdict words); graded fresh at 5.0 on 2026-12-06 for boarding on Jon's call. Full review: ~/workspace/link-reviews/2026-12-06-hyperframes-review.md. No DTQ nomination — boarded and graded, not test-queued; any hands-on trial is Jon's separate call.",
   "why": "The deterministic seekable-animation render contract is the Video Lab's working method for agent-made video — edits verifiable frame-by-frame, renders reproducible — and the version-matched skills pattern (the tool installs its own instructions at its own release tag) is a stealable standard for every agent tool we adopt."
- }
-];
+ },
+ {
+  "batch": "2026-12-06-r33",
+  "date_added": "2026-12-06",
+  "frame": "harvest",
+  "goes_to": "Jon",
+  "grade": 4.5,
+  "harvest_notes": "The export-target pattern, in full: one procedural graph, many native deliverables — the graph is the single source of truth, and each target gets (a) the baked texture set in that engine's expected format (normal-map orientation handled per target, not left to the user) AND (b) a ready-to-load material file in the engine's own serialization (.tres / .mat / a Python builder script for UE5), so \"export\" means \"open the project and the material is already built,\" not \"here are some PNGs, good luck.\" The fallback tiers are honest and documented: where a native material can't be generated (Blender, UE4), the export says so and ships the exact manual bridge (Node Wrangler setup / .mm2ue steps) instead of pretending. Any future DSZ asset pipeline that has to land in more than one engine should copy this three-tier contract: native artifact where possible, scripted builder where not, documented manual bridge as the floor. Secondary pattern: the Steam edition as a pure patronage SKU — same free tool, paid listing as a donation channel — is a clean monetization shape for open tools.",
+  "harvest_state": "filed",
+  "lane": "3D Lab",
+  "repo_url": "https://github.com/RodZill4/material-maker",
+  "source_collection": "iOS Bookmarks",
+  "status": "on-deck",
+  "title": "Material Maker — the open Substance Designer alternative on Godot: node graphs that compile to GLSL, 3D painting, and a three-tier export contract (native artifact, scripted builder, documented manual bridge)",
+  "url": "https://github.com/RodZill4/material-maker",
+  "verdict": "KEEP — a Godot Engine application for procedural PBR texture authoring: textures and brushes are node graphs (on Godot's GraphEdit) that compile to GLSL, plus a 3D model painting mode whose brushes are graphs too; the manual's node library spans material, shader, texture, 3D, pattern, noise, filter, transform and workflow nodes, with subgraph and remote nodes for reuse. Every export emits correctly formatted PNG/EXR texture maps plus a native material artifact per target — a fully configured .tres SpatialMaterial for Godot, a .mat for Unity, and for UE5 a Python script + shader file pasted into UE's Python prompt; UE4 gets PNGs + a .mm2ue instruction file, Blender images only. Export also runs from the command line, so material builds are scriptable. Maturity is the headline: created 2018-07-22, 4,752 commits, 40 releases, current version 1.8 (2026-10-25, on Godot 4.7.2), 6,404★, 431 forks. MIT (metadata-confirmed). Distribution: free on itch.io and GitHub, a $14.99 Steam edition that is explicitly a support-the-dev purchase, plus Scoop, Chocolatey and Homebrew. No DTQ nomination — eight years of shipped releases and a full manual make the claims about as verified as a desk review can establish; a hands-on trial is Jon's call when a project needs it.",
+  "why": "The export contract is the steal: one procedural graph as the single source of truth, landing as a ready-to-load material in each engine — the reference pattern for any DSZ asset pipeline that has to ship into more than one engine."
+},
+ {
+  "batch": "2026-12-06-r33",
+  "date_added": "2026-12-06",
+  "frame": "try-out",
+  "goes_to": "Vader",
+  "grade": 4.5,
+  "harvest_notes": "The single-node-group containment pattern, in full: a complex layer system that compiles down into ONE standard node group the host application already understands — no custom render path, no fork of the material system — so the add-on's output composes with everything else in the shader editor, survives the add-on being uninstalled (the group remains a valid node tree), and bakes through the host's own baker. The companion pattern is the bake target as a first-class object: a channel doesn't bake \"an image,\" it bakes to a named target with its own resolution, naming and channel-packing rules (ORM packing, DirectX normal flip) — export format is decided once, declaratively, instead of per-bake improvisation. Both patterns transfer directly to any layered-procedural system we build or evaluate in the 3D lane. Desk Test Queue #162 (Vader): texture the standard crate in the standing Blender test series, bake an ORM set, verify channel slots in Blender + Godot.",
+  "harvest_state": "filed",
+  "lane": "3D Lab",
+  "repo_url": "https://github.com/ucupumar/ucupaint",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "Ucupaint — Substance-style layer painting inside Blender: the whole stack in one node group, flexible channels, bake targets as first-class objects (ORM packing in one pass)",
+  "url": "https://extensions.blender.org/add-ons/ucupaint/",
+  "verdict": "KEEP — a layer-based texture painting add-on for Blender (Eevee and Cycles), in development for years and now the reference free answer to \"Substance-style layers inside Blender.\" The entire layer stack lives inside a single shader node group, so Ucupaint materials still plug into a normal node workflow. Layers can be images, vertex attributes, generated textures and more, each with masks; channels are flexible (color, roughness, normal, a dedicated alpha channel, and as of 3.0 separate height and vector-displacement channels with realtime displacement); layer modifiers, adjustment layers (3.0), spherical/cylindrical decals, UDIM auto-detected from UV islands, multiple objects sharing one material. Baking is first-class: bake final channel images arranged for exporters, bake AO / multires / another object's normals, and pack channels into a single image via custom bake targets. Version 3.0 shipped 2026-10-23, patches to 3.0.2 (2026-11-16) — 42 releases total; compatibility Blender 2.76 → 5.3. GitHub home ucupumar/ucupaint (solo developer Yusuf Umar), created 2022-03-13, ~2.3k stars (tracker-reported; the extension page's fetched text shows no rating/download numbers — unverified). License GPL-3.0 — the Blender Extensions platform requires GPL v3+ for add-ons and the project's trackers list GPL-3.0; the extension page itself prints no license line. Ucupaint Plus (GitHub-sponsors tier) gates PSD layer import/export; the core add-on is fully free. Desk Test Queue #162 (Vader).",
+  "why": "Blender's reference layer-painting system, architected so its output is just a standard node group — it composes with everything, survives uninstall, and bakes through the host's own baker with declarative channel-packing targets."
+},
+ {
+  "batch": "2026-12-06-r33",
+  "date_added": "2026-12-06",
+  "frame": "try-out",
+  "goes_to": "Vader",
+  "grade": 4.0,
+  "harvest_notes": "Three patterns, in full: (1) The cage that never leaves holes — bake robustness as an enumerated failure list, each with a named countermeasure (hard-edge normal leaks → averaged normals across the edge; rays hitting backfaces → skip faces reached from behind; cage misses → nearest-surface fallback; residual misses → paint the cage in/out with a live preview that shows misses and bleeding before you commit, plus an Auto-fix). Any baking or raycast tool we spec should be required to enumerate its failure modes and countermeasures this way instead of saying \"high-quality baking.\" (2) Stroke-replay import: the .spp importer doesn't try to translate Adobe's procedural stack — it replays the recorded inputs (strokes, polygon fills, images) through its own engine and publishes an import report of what crossed and what didn't. For any format migration: replay the source's recorded actions in your engine, and ship a diff report — never promise state translation you can't verify. (3) Library assets as plain files + meta.json on disk, explicitly \"nothing locked into the app\" — the anti-lock-in asset pattern, stated as a feature. Desk Test Queue #163 (Vader): auto-unwrap + bake + Godot export test, including a spot-check of the .spp import report.",
+  "harvest_state": "filed",
+  "lane": "3D Lab",
+  "repo_url": "https://github.com/alla2001/material-painter",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "material-painter — a Substance Painter reimplementation in Rust + wgpu: cage baking with enumerated failure modes, stroke-replay .spp import with a published report, an anti-lock-in CC0 library",
+  "url": "https://github.com/alla2001/material-painter",
+  "verdict": "KEEP — a Substance 3D Painter reimplementation as a single native app (Rust + wgpu, no Electron, no runtime) covering an improbable amount of the category: a layer stack across base color, roughness, metallic, height, opacity, emission, normal and specular-level channels; brushes with tips, grain, pen pressure, stabilizer, symmetry and projections; polygon fill by triangle/quad/face loop/flat area/loose part/object/UV island; clone and smear brushes and image stencils (new in 0.1.8, the saved pair record); smart materials and mask generators; mesh-map baking (AO, curvature, cavity, thickness, high-poly normal/height, position, world normal, ID) with match-by-name and a hole-proofing cage system; custom bake maps; two graph systems (Material Designer node graph, Shader Maker with custom WGSL nodes); UDIM per-tile texture sets with standard Name_BaseColor.1001.png export; xatlas auto-unwrap on import; export presets for Unreal, Unity (URP/HDRP/Built-in), Godot, glTF, Roblox and Blender with custom channel packing; an in-app library of ~2,900 CC0 materials (Poly Haven + ambientCG) as plain files with meta.json; a .spp importer that replays Painter's recorded strokes/fills and publishes an import report; an MCP server (off by default). Maturity stated plainly: created 2026-10-31 — five weeks before the review — 48 commits, 9 tags / 7 releases to 0.1.8, 364★, 37 forks; self-described early access; Windows builds unsigned, macOS unnotarized; signed in-app updates; one-developer bus factor. GPL-3.0-or-later (metadata-confirmed). The grade rests on the verifiable shipped artifacts; the youth is the standing caveat. Desk Test Queue #163 (Vader).",
+  "why": "A five-week-old solo project that already ships the category's hard parts — baking robustness, format migration with an honest diff report, anti-lock-in assets — as working binaries; worth a Vader test on the shipped artifacts, with the youth caveat on the record."
+},
+ {
+  "batch": "2026-12-06-r33",
+  "date_added": "2026-12-06",
+  "frame": "try-out",
+  "goes_to": "Vader",
+  "grade": 4.0,
+  "harvest_notes": "The wrapper pattern, in full: meet the host on its own terms — (1) repackage foreign weights into the host's native model type and folder (here: one safetensors in text_encoders, typed as CLIP) so the host's memory manager, offloading and model browsers all work without custom code; (2) expose exactly the generation parameters a user must control (max_length, temperature, seed) and hide everything else; (3) make partial failure a valid output — close the artifact cleanly at the token cap and warn, rather than failing the run; (4) ship the converter for the weights you distribute, so the prebuilt file is a convenience, not a trust requirement; (5) include the example workflow — the wrapper is done when a user can run the bundled graph unmodified. This is the checklist for any future \"wrap a research model for ComfyUI\" job. Desk Test Queue #164 (Vader): run the bundled workflow on a flat logo and a book-cover illustration on the 5060 Ti; pass = real grouped/named editable SVG elements, ≤3× the author's per-token time.",
+  "harvest_state": "filed",
+  "lane": "Image Lab",
+  "repo_url": "https://github.com/jtydhr88/ComfyUI-UnlimitedSVG",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "ComfyUI-UnlimitedSVG — Baidu's image→SVG model as a native ComfyUI node: weights repackaged as a CLIP-typed safetensors, output into the built-in Save SVG node, clean close at the token cap",
+  "url": "https://github.com/jtydhr88/ComfyUI-UnlimitedSVG",
+  "verdict": "KEEP — the ComfyUI custom-node wrapper for baidu/Unlimited-SVG, graded as its own artifact: the model is converted into a single unlimited_svg.safetensors (6.7 GB, weights + tokenizer) that lives in ComfyUI/models/text_encoders and loads as a CLIP model, so ComfyUI's own memory management loads/offloads it like any other text encoder; output plugs straight into the built-in Save SVG node, and the model also works with the built-in Generate Text node using the prompt \"SVG:\". Two nodes: a loader, and Image to SVG with max_length, temperature and seed exposed, plus an optional mask input (transparent areas filled white before conversion, matching the upstream contract). If generation hits max_length, the node closes the SVG where it stopped and warns in the console instead of emitting a broken file; the node draws the SVG on itself live as it is written. A converter script (scripts/convert_weights.py) builds the safetensors from the original HF weights, and an example workflow ships in example_workflows/. Performance figures are the author's, from an RTX 5090 (author-reported): ~55–65 tokens/second, ~9 GB VRAM, a 12,000-token SVG ≈ 4 minutes — on a lesser card this is a minutes-per-image batch operation. Created 2026-12-01 (five days before the review), 8 commits, 0 releases (2 tags), 65★, 8 forks. MIT (metadata-confirmed; the vision encoder follows DeepSeek-OCR's DeepEncoder licensing lineage, noted in the README). Desk Test Queue #164 (Vader).",
+  "why": "The wrapper's design is the grade: it converts a research drop into a pipeline node on the host's own conventions — native model typing, the built-in save node, graceful partial output, a shipped weight converter and example workflow."
+},
+ {
+  "batch": "2026-12-06-r33",
+  "date_added": "2026-12-06",
+  "frame": "harvest",
+  "goes_to": "Jon",
+  "grade": 4.5,
+  "harvest_notes": "The long-structured-output pattern, in full: when the deliverable is a very long structured text (here 10k+ tokens of SVG), don't scale the whole model — (1) compress the input representation brutally but losslessly-enough (2048×2048 → 1,024 vision tokens, chosen so the details the output must reproduce — small text, thin strokes, coordinates — survive), and (2) make per-token decode cheap with sparse activation (MoE, ~0.5B active), so total cost scales with output length at small-model prices. Supporting recipes worth stealing verbatim: input normalization as a fixed contract (alpha flattened onto white so transparency can't turn black; aspect preserved by padding to a square gray canvas instead of distorting or tiling — the model always sees one canonical frame); temperature as an image-class parameter with published values per class, not a global default; and output hygiene — extract the artifact from the raw generation with a strict pattern, parse-validate it as XML, and fail loudly with the raw output preserved (output.txt) when validation fails. This is the reference architecture for any future image→code or image→structured-format work in the Image Lab, and a direct input to the vector-logo-rebuild lane: a model that emits grouped, named, editable elements is a different tool class from a tracer.",
+  "harvest_state": "filed",
+  "lane": "Image Lab",
+  "repo_url": "https://github.com/baidu/Unlimited-SVG",
+  "source_collection": "iOS Bookmarks",
+  "status": "on-deck",
+  "title": "Unlimited-SVG — Baidu's image→structured-SVG model: a 2048×2048 image compressed to 1,024 vision tokens, sparse MoE decode sustaining 10k+-token editable SVGs",
+  "url": "https://github.com/baidu/Unlimited-SVG",
+  "verdict": "KEEP — Baidu ERNIE Multimodal Team's image→SVG model: give it any image, get back a structured, editable SVG — real elements, not an embedded raster and not a potrace-style path soup. Built on DeepSeek-OCR, attacking the actual bottleneck of image-to-vector generation: a complex SVG runs past 10,000 output tokens, a regime where big models get slow and expensive. Input side: DeepEncoder compresses a full 2048×2048 image into 1,024 vision tokens while (author-reported) preserving small text, thin strokes and exact spatial coordinates. Decode side: a mixture-of-experts decoder activates only ~0.5B parameters per token (total parameter count not stated in the README — the 0.5B is activated), sustaining generation well past 10,000 tokens (author-reported \"real-time\" — a vendor claim, unverified). Released 2026-12-01 (repo created 2026-11-25; 5 commits, 0 releases — a research drop: two inference scripts and a README), 3,529★, 267 forks in its first week. MIT (metadata-confirmed). Weights on Hugging Face (baidu/Unlimited-SVG) and ModelScope; running it is fully specified (x86-64 Linux, uv, a BF16-capable NVIDIA GPU, pinned deps; infer_hf.py or a vLLM server + infer_vllm.py); input prep is deterministic (flatten alpha onto white, pad the long edge to 2048 on a gray square canvas, no tiling); output is regex-extracted and XML-validated before being written as output.svg. No separate DTQ nomination — the model gets its hands-on test through the ComfyUI wrapper (#164), the path Jon's pipeline would actually use.",
+  "why": "The reference architecture for image→structured-format generation: compress the input prefix, make decode sparse and cheap, normalize inputs under a fixed contract, and validate the artifact before it lands — a different tool class from a tracer for the vector lane."
+},
+ {
+  "batch": "2026-12-06-r33",
+  "date_added": "2026-12-06",
+  "frame": "competitor intel",
+  "goes_to": "Jon",
+  "grade": 4.0,
+  "harvest_notes": "The reader-side patterns, in full: (1) Reading order as the hero feature — the #1 pain this product kills is \"what order do I read this universe in,\" answered by doing the homework once, centrally: full series incl. novellas/bonus/unreleased, in order, with unreleased entries as placeholders that promote themselves at publication. For a book operation, that's a catalog-metadata discipline: a series bible that tracks reading order and upcoming entries as first-class data, not prose. (2) TBR states that match reader psychology — On Deck (next), Waiting on Series (blocked on an unreleased book, set aside automatically), Paused (shelved without the DNF stigma): state names that carry the reason, so the list organizes itself. (3) Anti-engagement positioning as the brand: no streaks, no timers, no feed, \"reading isn't a competition\" — a tracker that sells calm, which is exactly the gap left by streak-driven incumbents. (4) Shareable artifacts as the growth loop: the month-in-covers calendar and Year in Books graphic are designed to be saved and posted — the users' own libraries become the marketing, no feed required. (5) Import-anything onboarding (\"a spreadsheet, a note on your phone, whatever you've got\") plus \"export everything whenever you want, export is always free\" — migration friction and lock-in fear removed in both directions, stated up front. Desk Test Queue #165 (Jon): 7-day free trial only — any spend after the trial is Jon's separate call.",
+  "harvest_state": "filed",
+  "lane": "Books & Publishing",
+  "repo_url": "https://storivie.com/",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "Storivie — a reader-side book tracker read as competitor intel: series reading order as the hero feature, reason-carrying TBR states, anti-streak positioning, shareable reading artifacts as the growth loop",
+  "url": "https://storivie.com/",
+  "verdict": "KEEP — a consumer book-tracking app (\"Your Story Life\") by a solo founder (\"built by a reader for readers\"; direct-to-founder support played as a headline feature), read as competitor intel for the book lane: the reader-side product surface, the opposite end of the pipe from Jon's production-side book operation. iOS (App Store) + web app (one account across phone/tablet/computer); Android \"coming soon.\" Subscription with a 7-day free trial — list $8.99/mo or $89/yr; the page still shows founding-member pricing (75% off year one) tied to a November 30 start deadline that has already passed, so treat the founding tier as likely-closed launch pricing. The differentiator is series/universe tracking: add one book and the whole series lands in correct reading order — novellas, bonus books and upcoming releases included, upcoming entries converting to full entries at publication — with chosen reading orders for shared universes and tandem-read guides. Around that: a TBR with named states (On Deck / To Choose From / Waiting on Series / Paused), add-by-screenshot/photo/pasted-list/import, vague-memory search, edition-level ownership tracking, a Bookstore Companion (photo in-store → what it is, whether you've read it, whether you own that edition), a pre-researched catalog layer (tropes, themes, spice levels, cliffhangers, content notes), imports with read dates, ratings and shelves intact, read+listen as one entry, unlimited re-reads with dated history, adaptation tracking, new-release alerts, and shareable artifacts (a month-in-covers calendar, a Year in Books graphic). Positioning: private by default, no feed, no followers, no streaks, no pressure. Public launch is recent (App Store reviews dated Oct–Nov 2026, several from a preceding private beta; quoted reviews are vendor-selected — treat the praise as marketing, the dates as the signal). Closed commercial service — terms/pricing claim-only. Desk Test Queue #165 (Jon) — free trial only.",
+  "why": "A well-observed map of what heavy readers actually want, from the reader side of the pipe: reading order done once centrally, TBR states that carry their reason, calm as the brand, and shareable artifacts as the growth loop — direct input to how the book operation thinks about its own catalog metadata."
+}];
       var rdFilters = { q: "", status: [], goesTo: [], lane: [], frame: [], collection: [], gradeMin: 0, sort: "rank", preset: null };
       var rdVisibleCards = [];
       var rdDeckIndex = 0;
