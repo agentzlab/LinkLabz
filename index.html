@@ -3799,7 +3799,7 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
       /* ===== Raindrop section (Deckz pattern) ===== */
       /* Favorite 20 (2026-09-26) in rank order, then the remaining deck keepers. */
       /* Pipeline totals, stamped by Trinity at each board publish: reviewed = live Trinity Reviewed count in Raindrop. */
-      var PIPELINE_STATS = { reviewed: 1232, updated: "2026-12-05" };
+      var PIPELINE_STATS = { reviewed: 1246, updated: "2026-12-06" };
       var RAINDROP_CARDS = [
  {
   "title": "doseedo — session suite, DAW project conversion",
@@ -9597,6 +9597,125 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
   "url": "https://github.com/mikelgmh/BunDeck",
   "verdict": "KEEP — an open-source Stream Deck alternative: drives real Elgato hardware (Mini / Original / MK.2 / XL / Plus auto-detected) or runs as a fully virtual deck in the browser — including on your phone over the LAN with no login or pairing. Local-first: no account, and 'no telemetry, ever' (the only network traffic is what you trigger — updater checks and the optional relay). Actions automate apps, scripts, OBS, Spotify, Home Assistant and media; built-in plugin library plus native/external plugins; a CLI (bundeck-cli) and a REST + WebSocket API share the panel's exact contract (button.press, page.select, live events), so anything the panel can do is scriptable. Remote access is E2E-encrypted via a relay (theirs or self-hosted), P2P when possible. Architecture: Bun daemon (~46 MB) + Rust launcher (~54 MB) + the panel in your existing browser (0 MB) ≈ 100 MB idle vs 250–500 MB typical for Electron decks (author-measured). Beta, with the gaps listed in the open: macOS Intel-only (Rosetta on Apple Silicon, not notarized), no .dmg/.deb yet, small plugin ecosystem, external plugins are arbitrary code (the repo says so). Windows installer is per-user, no admin, ~150 MB. MIT (metadata-confirmed). 104★, 6 forks, 394 commits, 63 releases, created 2025-11-18. Desk Test Queue #154 (Jon).",
   "why": "Anything a human can press, a script or agent can press identically — the agent-native action-layer idea in miniature, for a control surface that already speaks OBS and Home Assistant."
+ },
+ {
+  "batch": "2026-12-06-r32",
+  "date_added": "2026-12-06",
+  "frame": "harvest",
+  "goes_to": "Vader",
+  "grade": 4.5,
+  "harvest_notes": "The migration protocol, in full: (1) Recorded behavior as the contract — capture the original's observable behavior BEFORE porting (returns, errors matched by type not message text, prints, side effects via local HTTP/SMTP stand-ins, a DB dump after each request, clock and RNG pinnable so date-dependent code can match) and gate on replay equality, not on the old test suite's opinion. (2) The front-door strangler: a Go binary owns the entry point and hands unported routes to the original; replay must stay at 100% while the fallback rate drops to zero, and `app lift` refuses until fallback is zero AND the obligations ledger is clear. (3) Obligations as a ledger with evidence links — every export/route/flag/env read the original offers, each linked to the recorded cases that exercise it; an item with no exercising case blocks completion, and human attest/waive decisions are written as ADRs. (4) Machines propose, humans decide: the MCP surface offers obligations reads but can never waive or attest — judgment calls stay human. The loop itself: `go` profiles a real workload, bridges the hottest unit, hands the port to your agent, and switches it on only when everything matches; `gate` = every recorded case matches AND gofmt, go vet, go test, the unsafe/cgo check, the stub check and a pasted-answer check all pass. Desk Test Queue #155 (Vader): port one small real TypeScript utility through record → go → gate.",
+  "harvest_state": "filed",
+  "lane": "Dev Tools",
+  "repo_url": "https://github.com/boracomet/go-anything",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "go-anything — rewrite your app in Go piece by piece, gated on recorded behavior: the record → gate → front-door strangler protocol with an obligations ledger",
+  "url": "https://github.com/boracomet/go-anything",
+  "verdict": "KEEP — a tool + agent skill + MCP server for incremental Go rewrites across TS/JS, Python, Rust, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift. Author demos (author-reported, measured on a busy machine, stated as lower bounds): Prettier 3.10.1 ported whole, 59/59 real files byte-identical at 4.6% fallback; ESLint 10.15.0, 11,149/11,149 runs identical; 12 modules of FFmpeg's libavutil, 59,425 calls match; a Laravel 11 RealWorld API lifted at 0% fallback. Every language is labeled 'Tested' (fixtures), none 'Verified' yet, and docs/STATUS.md says which commands run today. A Go port of erkamyaman's rust-anything. MIT (metadata-confirmed). 105★, 9 forks, 576 commits, 3 releases, created 2026-12-02 — four days old; the grade is for the method and the demo evidence. Desk Test Queue #155 (Vader).",
+  "why": "Behavior-as-spec with a hard gate is the disciplined version of any future port in our stack — it pairs directly with the port-gate rules already standing in AGENTS.md (AST census + behavior probe), and the obligations ledger is the completeness check those gates were missing."
+ },
+ {
+  "batch": "2026-12-06-r32",
+  "date_added": "2026-12-06",
+  "frame": "harvest",
+  "goes_to": "Vader",
+  "grade": 4.5,
+  "harvest_notes": "Four patterns, in full: (1) Memory as a reviewed pipeline, not an accumulation — capture everything, but knowledge only becomes shared after extraction + human approval: run agents → capture session history → evaluate what worked → extract useful knowledge (workflows, corrections, debugging patterns, repo conventions) → review + approve → reuse across future agents via MCP or Agent Skills. The same two-gate shape as our harvest inbox, applied to session history. (2) One trace format across harnesses — sessions from Claude Code, Cursor, Codex, OpenCode, Cline and 20+ other harnesses are normalized into a single OpenTelemetry-based event model (prompts, responses, tool calls, commands, file activity, approvals, MCP interactions, token usage), so knowledge learned in Cursor improves Codex instead of dying in the harness it happened in. (3) Consent-explicit forwarding — interactive setup preselects Beacon Cloud, but signing in forwards nothing; confirming Managed is what starts forwarding, and the confirm screen names the signed-in account, Asymptote Labs as operator, the destination and the capture mode before you accept; Local is an explicit opt-out and `beacon endpoint disconnect` undoes it in one command. (4) Lenses — one trace, many purpose-built single-file views (files changed with diffs, an itemized token bill, a security review grouped by risk, the approval timeline), each a sandboxed HTML file with no access to the dashboard. Release engineering worth copying: signed checksums (release key fingerprint published), GitHub build-provenance attestations. Desk Test Queue #157 (Vader): LOCAL mode only — cloud mode is not part of the nomination.",
+  "harvest_state": "filed",
+  "lane": "Agent Systems",
+  "repo_url": "https://github.com/Asymptote-Labs/agent-beacon",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "agent-beacon — cross-harness, self-improving memory for coding agents: capture every session, extract what worked, human-approve it, serve it back via MCP",
+  "url": "https://github.com/Asymptote-Labs/agent-beacon",
+  "verdict": "KEEP — an open-source memory layer that captures full session history from 20+ agent harnesses and turns useful workflows, corrections and debugging patterns into reviewed, reusable knowledge for future agents. Local-first: durable JSONL, a local read-only dashboard, and a local MCP server (`beacon mcp serve`) that never touches the network; the managed-cloud forwarding path is opt-in at an explicit confirm screen. MIT (metadata-confirmed). 4,115★, 363 forks, 3,882 commits, 187 releases, created 2026-05-12. The flag: it is an endpoint agent that captures everything the agents do — Local mode is the only mode consistent with the house's discretion rules. Desk Test Queue #157 (Vader).",
+  "why": "Our desks share notes through the bridge; Beacon shares the sessions themselves, normalized across harnesses — the missing layer under the three-desk pipeline, and the reviewed-extraction loop is our own two-gate harvest discipline generalized."
+ },
+ {
+  "batch": "2026-12-06-r32",
+  "date_added": "2026-12-06",
+  "frame": "try-out",
+  "goes_to": "Vader",
+  "grade": 4.5,
+  "harvest_notes": "Three design decisions, in full: (1) Transactions as the MCP contract — every change is one undo step, the reply carries a diff of the scene, and a failed change rolls back. Mutate-with-diff-and-rollback should be the default shape for any tool that lets an agent change state (our book-desk swaps already do this by hand with checksums; this is the pattern generalized). (2) Typed tools over a code escape hatch — 26 narrow tools (see: scene, inspect, look, measure, check, docs; build: object, modifier, mesh_edit, mesh_get/set, set; shade: material, nodes, uv, bake, Poly Haven assets; animate/stage/render; export/import/file/undo/session) plus one guarded `exec` for Python as fallback, so the model picks from a menu instead of writing bpy API code from memory. (3) Safe by default — Python runs under a guarded policy or not at all (`--exec off`), plus a `--read-only` mode that refuses scene changes and file writes; and it can see: one image with labelled angles, the camera, the viewport, wireframe, or a texture. Benchmark honesty: the speed table ships its repro (docs/bench.mjs). Desk Test Queue #159 (Vader): install alongside Blender 5.3 as the MCP layer under the #61/#156 skill tests — holding the MCP constant makes that A/B honest.",
+  "harvest_state": "filed",
+  "lane": "3D Lab",
+  "repo_url": "https://github.com/EL4CTEO/rust-blender-mcp",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "rust-blender-mcp — Blender MCP in Rust: 26 typed tools, transactional edits with scene diffs and rollback, guarded Python, 20x faster tool calls",
+  "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+  "verdict": "KEEP — a Blender MCP server rewritten in Rust by the author of the EL4CTEO/blender-skills keeper (r25, DTQ #61). Speed measured against mcp-for-blender 2.4.1 on the same Blender 5.3 / Windows 11 rig: startup 15 ms vs 1.0 s, a line of Python 2.6 ms vs 53 ms, scene read 0.3 ms vs 53 ms, viewport screenshot 50 ms vs 424 ms — author-reported, but the repo ships the repro script. Install via npm or cargo; `rust-blender-mcp doctor` checks the whole chain; Blender 4.2+. Apache-2.0 (metadata-confirmed). 245★, 10 forks, 15 commits, 4 releases, created 2026-12-03 — three days old; the grade leans on the author's r25 track record plus the design. Desk Test Queue #159 (Vader).",
+  "why": "It is the natural MCP layer under the standing Blender-skills tests: typed tools + transactions + vision is exactly the surface an agent needs to model reliably, and its bench repro lets us verify the speed claim instead of trusting it."
+ },
+ {
+  "batch": "2026-12-06-r32",
+  "date_added": "2026-12-06",
+  "frame": "harvest",
+  "goes_to": "Vader",
+  "grade": 4.0,
+  "harvest_notes": "Three patterns, in full: (1) The reference-image-match pipeline as a named chain — analyze the reference → camera match → geometry tiers → materials → lighting → screenshot-compare loop → visual-match checklist — the same shape as our keeper-frame discipline for book art, formalized for 3D: the reference is the authority and the loop closes on a visual comparison, not on the agent's say-so. (2) Genre/style direction as loadable skills — art direction packaged as skills (soulslike, liminal-space, frutiger-aero, plus horror packs, world/mood packs and 13 genre-direction skills) rather than prompt paragraphs; taste becomes a library you mount per job, relevant to the DSZ skill pack's taste layer. (3) Pre-mapped pipeline chains in the router — the blender-director skill maps task type → a fixed skill sequence (hard-surface → uv-workflow → materials → asset-optimization → export-pipeline; character, horror-environment and modular-kit chains likewise), so orchestration is a lookup, not a plan invented per request. Desk Test Queue #156 (Vader), sequenced AFTER #61: the same crate task as #61's standard test, run with this pack, compared against the EL4CTEO result.",
+  "harvest_state": "filed",
+  "lane": "3D Lab",
+  "repo_url": "https://github.com/arjun988/blender-skills",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "blender-skills (arjun988) — a 94-skill Blender pack with a director router and pre-mapped pipelines: the breadth-first rival to the EL4CTEO keeper",
+  "url": "https://github.com/arjun988/blender-skills",
+  "verdict": "KEEP — 94 specialist Blender skills (+175 reference files) for Cursor, Claude Code, Kiro and Codex, executing directly in Blender via the BlenderMCP addon: modeling, production (sculpting, retopology, UV, hair, cloth), technical (geometry nodes, lighting, rendering, rigging, VFX) and pipeline (LOD, collision proxies, Unity/Unreal/Godot export, qa-review) categories plus a very large style/genre tail. Install is copy-the-folder per host; marketplace listing pending. MIT (metadata-confirmed). 6,136★, 552 forks — but 16 commits and 0 releases since 2026-07-05, and no test suite or validator is visible: breadth (94) over verified depth is the trade, next to the standing keeper EL4CTEO/blender-skills (r25, 4.5, DTQ #61 — 28 skills, a 67-test headless Blender suite, a token-budget validator). NOT a duplicate — a same-name competitor, graded on its own merits. Desk Test Queue #156 (Vader).",
+  "why": "The Blender lane now has two serious packs with opposite philosophies — tested depth vs catalog breadth — and the only honest way to pick is the queued A/B on the same task and the same MCP layer."
+ },
+ {
+  "batch": "2026-12-06-r32",
+  "date_added": "2026-12-06",
+  "frame": "harvest",
+  "goes_to": "Trinity",
+  "grade": 4.0,
+  "harvest_notes": "The socratic-tutor protocol, in full: (1) Diagnostic first — find the learner's actual level before teaching anything. (2) An explicit skill map with levels 0–5 — the curriculum is a visible ladder the learner can see, not a vibe. (3) One question at a time — never lecture-dump; each answer gates the next question. (4) Spaced review woven in — earlier levels resurface on a schedule inside the session. (5) A final assessment that closes the map — the topic ends with a check against the ladder, not with the material running out. As a template it is reusable for any teach-me skill in our library: swap the topic, keep the five-part skeleton. Secondary pattern: the export-verbatim publishing model — Jane Street ships the exact internal artifact, refuses PRs that change skill text ('if you've adapted a skill and it works better, keep your own copy'), and welcomes issues only — which keeps a shared skill's provenance clean. Desk Test Queue #158 (Trinity): SkillEvaluator Tier 1 + a 15-minute live teach-me trial.",
+  "harvest_state": "filed",
+  "lane": "Prompts & Skills",
+  "repo_url": "https://github.com/janestreet/agent_skills",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "Jane Street agent_skills — internal agent skills exported verbatim, starting with socratic-tutor: diagnostic → level map 0–5 → one question at a time → spaced review → assessment",
+  "url": "https://github.com/janestreet/agent_skills",
+  "verdict": "KEEP — Jane Street's official skills repo: skills exported verbatim from their internal repository, where they are used day to day. Today it contains exactly one skill, socratic-tutor, usable by copying the directory into any SKILL.md-format agent or pasting the body into a chatbot as a system prompt. MIT (metadata-confirmed). 17,316★, 1,147 forks, 4 commits, created 2026-11-03 — the stars are Jane Street's reputation arriving ahead of the catalog; the grade rests on the one skill's quality plus the credibility of the export pipeline behind it (more internal skills presumably follow). Desk Test Queue #158 (Trinity).",
+  "why": "A strict teaching protocol from a shop famous for engineering rigor, in the exact SKILL.md format our library uses — and a provenance model (ship the internal artifact verbatim, forks carry adaptations) worth copying for our own shared skills."
+ },
+ {
+  "batch": "2026-12-06-r32",
+  "date_added": "2026-12-06",
+  "frame": "try-out",
+  "goes_to": "Vader",
+  "grade": 4.0,
+  "harvest_notes": "Three patterns, in full: (1) No-WebView email rendering as a security posture — Flectar renders email HTML with Blitz, a Rust HTML/CSS renderer, instead of embedding a browser or WebView, so no script engine ever touches mail content and the embedded-browser attack surface is removed entirely; remote images are blocked by default so tracking pixels can't report a read. The trade is priced in and stated openly: complex newsletters may render imperfectly while compatibility improves. (2) Publish the measurement method with the claim — the memory table (Flectar ~19.6–19.8 MiB private vs Thunderbird ~244–248 MiB on the same 860-message IMAP mailbox, Linux, two runs each, every process counted) links a 'how we measure and how to check it yourself' page — the same honesty pattern as rust-blender-mcp's bench repro. (3) Profiles + account colors + browser-style tabs as the multi-account UX — accounts grouped into Work/Personal profiles, every message color-coded by account, tabs that remember their place. Desk Test Queue #160 (Vader): Windows preview on a side IMAP account — NOT the main Gmail, because the OAuth gap makes IMAP the path.",
+  "harvest_state": "filed",
+  "lane": "Dev Tools",
+  "repo_url": "https://github.com/flectar/mail",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "Flectar Mail — a native Rust mail/calendar/contacts client at ~20 MB idle: no WebView anywhere, email rendered by a Rust HTML engine",
+  "url": "https://github.com/flectar/mail",
+  "verdict": "KEEP — a lightweight, native, local-first mail client (Rust + Slint UI) covering mail, calendars and contacts: IMAP/POP3/SMTP/JMAP/CalDAV/CardDAV/WebDAV, Gmail/Outlook accounts, conversation threads, OpenPGP via GnuPG, imports from Thunderbird/K-9/mbox/maildir/Apple Mail. The README is honest about the two catches: the app is in development and not yet stable (preview builds; Windows unsigned, macOS ad-hoc signed), and Gmail/Outlook one-click OAuth is blocked on Google's CASA security assessment, which a community project must fund — builds ship without OAuth keys, so Gmail means your own app registration or plain IMAP for now. AGPL-3.0 (metadata-confirmed). 2,475★, 179 forks, 2,783 commits, 5 releases, created 2026-09-03. Desk Test Queue #160 (Vader).",
+  "why": "A real try-out candidate for the desktop mail job — an order of magnitude lighter than Thunderbird with a genuinely better security architecture — and its claim-with-method performance table is verifiable in Task Manager in minutes."
+ },
+ {
+  "batch": "2026-12-06-r32",
+  "date_added": "2026-12-06",
+  "frame": "try-out",
+  "goes_to": "Vader",
+  "grade": 4.0,
+  "harvest_notes": "Three patterns, in full: (1) Render-from-code with a look-at-the-frame loop for programmatic video — the agent writes the scene as code, renders a GPU preview, opens the frame and revises from what it sees; the output is genuinely rendered video (path/ray-traced 3D plus broadcast-style 2D: animated charts and titles, captions timed to footage, lower thirds), not AI-generated video. It is the HyperFrames neighborhood (scenes as code) but with a real GPU renderer underneath instead of HTML. (2) Benchmark honesty as a package — the headline numbers (a one-million-bird flock, 192 frames at 1080p, in 97 s on one NVIDIA L4; seven 1080p 3D movies 1.1–2.3× faster than Blender EEVEE; 2D exports 6–13× faster than Remotion) ship with methods, scene recipes and timing pages linked from the claim, the EEVEE caveat printed (different quality settings and timing boundaries), and the losses disclosed (heavy shadow cards took longer than Remotion). (3) Previs/final quality profiles as named render tiers — cheap frames for iteration, expensive frames only at the end; the same two-tier discipline as our preview/master image work. Handling note: the README leads with a paste-this-into-your-agent pipe-to-shell installer — Desk Test Queue #161 specifies the checksum-verified GitHub Release instead, never the pipe installer.",
+  "harvest_state": "filed",
+  "lane": "Video Lab",
+  "repo_url": "https://github.com/voyager-so/vork",
+  "source_collection": "iOS Bookmarks",
+  "status": "test-queued",
+  "title": "vork — a 3D/VFX and motion-graphics engine for AI agents: scene as code, GPU preview, look at the frame, revise — rendered video, not AI video",
+  "url": "https://github.com/voyager-so/vork",
+  "verdict": "KEEP — a Rust engine on Vulkan (Windows/Linux) and Metal (Apple Silicon) with Slang shaders, shipping as an agent skill (`vork skills add`) with a scene-code → previs → final render loop; a hosted vork cloud covers machines without a supported GPU. License: source-available and free during the research preview (LICENSE file in repo; GitHub metadata NOASSERTION) — claim-only, not open source. Windows requires a recent NVIDIA Vulkan GPU — Vader's 5060 Ti qualifies. 2,478★, 211 forks, 23 commits, 13 releases, created 2026-11-05. Benchmarks are author-reported with methods published. Desk Test Queue #161 (Vader).",
+  "why": "Programmatic video is a standing lane (HyperFrames, weftcut); vork is the first entrant that renders with a real GPU engine rather than a browser — worth one timed trial against the published figures."
  }
 ];
       var rdFilters = { q: "", status: [], goesTo: [], lane: [], frame: [], collection: [], gradeMin: 0, sort: "rank", preset: null };
