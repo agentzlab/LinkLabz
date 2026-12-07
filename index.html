@@ -9716,6 +9716,23 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
   "url": "https://github.com/voyager-so/vork",
   "verdict": "KEEP — a Rust engine on Vulkan (Windows/Linux) and Metal (Apple Silicon) with Slang shaders, shipping as an agent skill (`vork skills add`) with a scene-code → previs → final render loop; a hosted vork cloud covers machines without a supported GPU. License: source-available and free during the research preview (LICENSE file in repo; GitHub metadata NOASSERTION) — claim-only, not open source. Windows requires a recent NVIDIA Vulkan GPU — Vader's 5060 Ti qualifies. 2,478★, 211 forks, 23 commits, 13 releases, created 2026-11-05. Benchmarks are author-reported with methods published. Desk Test Queue #161 (Vader).",
   "why": "Programmatic video is a standing lane (HyperFrames, weftcut); vork is the first entrant that renders with a real GPU engine rather than a browser — worth one timed trial against the published figures."
+ },
+ {
+  "batch": "2026-12-06-chat",
+  "date_added": "2026-12-06",
+  "frame": "harvest",
+  "goes_to": "Cursor · Codex",
+  "grade": 5.0,
+  "harvest_notes": "Four patterns, in full: (1) Deterministic render contract — animations must be seekable: the timeline is a pure function of time, not a playback side effect, which is what makes an agent's edit verifiable frame-by-frame and every render reproducible. Any programmatic-video work in the Video Lab inherits this rule. The /hyperframes skill carries the contract plus the production loop: plan → write valid HTML → wire seekable animations → add media → lint → preview → render, with references for film, captions, overlays, motion and look. (2) Skills matched to the tool's version — `npx hyperframes skills update` installs the skill set from the release tag matching the installed CLI, so the agent's instructions can never drift from the binary that executes them; the docs name the failure mode this avoids (skills.sh registry lag). The self-teaching-CLI pattern taken one step further: the tool versions its own instructions. (3) One core, three surfaces — framework + CLI for pipelines (init / preview / render locally, cloud render, or AWS Lambda; Node 22.19+ and FFmpeg), agent skills for agents (9 published; on-demand: /slideshow, /figma, /remotion-to-hyperframes, a Remotion project porter), and a free Studio desktop app for humans (Mac/Windows/Linux; Pro $25/mo adds top video/image/voice/music models + 25,000 credits/mo), plus beta chat connectors (Claude connector directory; ChatGPT Business/Enterprise/Edu). The same capability at three altitudes. (4) Remake as an entry point — /reverse-any-video and the website-URL-to-launch-video flow treat an existing video or site as the brief: the fastest path from 'like that' to an editable project. A Frame.md design spec and a community-skills repo round it out.",
+  "harvest_state": "filed",
+  "lane": "Video Lab",
+  "repo_url": "https://github.com/heygen-com/hyperframes",
+  "source_collection": "Chat review",
+  "status": "on-deck",
+  "title": "HyperFrames — HeyGen's open-source AI video editor (write HTML, render MP4)",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "verdict": "KEEP — HeyGen's open-source AI video editor and framework: write HTML/CSS/JavaScript with seekable animations, render deterministic MP4. Made-with range: script-based editing of your own footage, animated captions, video remakes, launch videos from a website URL, faceless explainers, data-viz and map animations from catalog blocks, PR walkthroughs, 3D one-take trailers, kinetic type. Scale, live 2026-12-06: 96,739★, 9,209 forks, 8,679 commits, 705 releases, created 2026-03-10. Apache-2.0, metadata-confirmed. Entered Trinity Reviewed in October 2026 from its site record (hyperframes.dev) as a keeper ('very worth it — top pick', pre-rubric verdict words); graded fresh at 5.0 on 2026-12-06 for boarding on Jon's call. Full review: ~/workspace/link-reviews/2026-12-06-hyperframes-review.md. No DTQ nomination — boarded and graded, not test-queued; any hands-on trial is Jon's separate call.",
+  "why": "The deterministic seekable-animation render contract is the Video Lab's working method for agent-made video — edits verifiable frame-by-frame, renders reproducible — and the version-matched skills pattern (the tool installs its own instructions at its own release tag) is a stealable standard for every agent tool we adopt."
  }
 ];
       var rdFilters = { q: "", status: [], goesTo: [], lane: [], frame: [], collection: [], gradeMin: 0, sort: "rank", preset: null };
