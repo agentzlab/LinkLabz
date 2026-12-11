@@ -9,7 +9,7 @@
 
 **Live preview:** https://agentzlab.github.io/LinkLabz/
 
-![LinkLabz — the review board, dark mode](assets/screenshot.png?v=20261210-r35)
+![LinkLabz — the review board, dark mode](assets/screenshot.png?v=20261211-r35fix)
 
 ## What's inside
 
@@ -26,11 +26,11 @@ LinkLabz is Jon's visual link review board — a single-page app for working thr
 
 ## Screenshots
 
-![Raindrop keeper deck](assets/screenshot-raindrop.png?v=20261210-r35)
+![Raindrop keeper deck](assets/screenshot-raindrop.png?v=20261211-r35fix)
 
 *The Raindrop keeper deck — graded cards; click through for the full verdict and harvest notes.*
 
-![LinkLabz at phone width](assets/screenshot-mobile.png?v=20261210-r35)
+![LinkLabz at phone width](assets/screenshot-mobile.png?v=20261211-r35fix)
 
 *The board at phone width — the toolbar un-sticks on small screens so nothing jams.*
 
