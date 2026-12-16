@@ -10550,6 +10550,40 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
   "url": "https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3",
   "verdict": "KEEP — a pocket pet client for a local Hermes agent: an M5Stack Stopwatch (ESP32-S3, 1.75-inch round AMOLED touch, MEMS mic + speaker, 6-axis IMU, $45 — hardware verified at M5Stack's store and in independent coverage) running custom firmware + a Hermes plugin, built entirely by giving Claude Code three staged prompts, all printed in full in the caption. Build success and agent behaviour are creator-reported; the prompts are the published artifact and they are complete. Instagram Round 8 (@thespenceryan).",
   "why": "The reusable architecture: the satellite is a microphone + screen, never the brain — and connectivity is layered (LAN → BLE failover → opt-in Tailscale), each tier added by one prompt that doesn't disturb the previous ones."
+ },
+ {
+  "batch": "2026-12-16-ig8",
+  "date_added": "2026-12-16",
+  "frame": "harvest",
+  "goes_to": "Vader",
+  "grade": 4.0,
+  "harvest_notes": "Sprite-card character rig over a 3D proxy mesh (UE5): (1) Decompose the character into body parts — head, torso, each arm, each leg — and give each part its own flat card (a plane that always presents the part's artwork). (2) Paint each part as a 16-directional sprite sheet: the same part drawn from 16 facing angles, so any viewing direction has a matching drawing. (3) Build a simple 3D mesh of the character underneath the cards — this mesh is never the visual; it is the rig. It carries the skeleton (bones/armature) and therefore the animation, and it receives the scene's lighting, so the flat cards shade and move like a 3D character. (4) Drive the cards from the mesh: as the armature animates and the character turns, each card displays the sprite from its sheet whose direction matches the part's current facing, and the mesh's lighting is applied over the result. The composite reads as hand-drawn 2.5D art with full 3D animation and dynamic light — the stylized look of sprite art without giving up skeletal animation or engine lighting. Any part can be re-drawn and re-sheeted without touching the rig.",
+  "harvest_state": "filed",
+  "lane": "3D Lab",
+  "repo_url": "",
+  "source_collection": "Instagram — Research Ideaz",
+  "status": "on-deck",
+  "title": "UE5 sprite-card 2.5D characters — 16-direction sprite sheets per body part over a hidden 3D proxy mesh (Project Vocara)",
+  "url": "https://www.instagram.com/reel/DfsltywAlfW/",
+  "verdict": "KEEP — a complete, transferable UE5 rendering architecture disclosed in full in a 28-second reel by a working indie studio (Cor Mundi Studios, for its game Project Vocara): per-part sprite cards with 16-directional sheets, driven by a hidden 3D proxy mesh that carries the skeleton, the animation and the lighting. Nothing gated, nothing sold. Instagram Round 8 (@cor.mundi.studios). Held at 4.0: architecture only — no project files, no material/shader setup, no write-up of how the mesh drives card selection at runtime, so a builder still has real implementation work to reverse-engineer.",
+  "why": "Hand-drawn 2.5D art with full skeletal animation and dynamic engine lighting — the sprite look without giving up the rig; any body part can be re-drawn and re-sheeted without touching the rig."
+ },
+ {
+  "batch": "2026-12-16-ig8",
+  "date_added": "2026-12-16",
+  "frame": "harvest",
+  "goes_to": "Vader",
+  "grade": 4.0,
+  "harvest_notes": "The five-layer Claude Code game studio, lip-sync variant: (1) Orchestration — Claude-Code-Game-Studios (Donchitos, MIT): clone the template, open Claude Code at its root; 49 single-file agents (.claude/agents/*.md — each just a name, a job, allowed tools, and a model) arranged directors (creative-director, technical-director, producer) → department leads (game-designer, lead-programmer, art/audio/narrative leads, qa-lead, release-manager) → specialists, plus ~75 slash-command workflow skills (/start, /design-system, /create-epics, /dev-story…); the studio interviews you, writes a one-page brief, then builds. (2) Engine bridge, AAA — UnrealClaude (Natfii, MIT claim-only in README; repo metadata unconfirmed): build the C++ plugin from source into a UE 5.7 project; Claude gets an in-editor chat panel plus 20+ MCP tools over actors/Blueprints/levels/materials, so it builds levels in the live editor (verify Blueprint work — the author flags it buggy). (3) Engine bridge, 2D/indie — godot-mcp (Coding-Solo, MIT): 'claude mcp add godot -- npx @coding-solo/godot-mcp' gives the agent editor launch, project runs, debug-output capture and scene/node tools — it playtests and patches its own bugs from the error log (pin v0.1.1+; earlier versions had a command-injection CVE, CVE-2026-25546). (4) Music — ACE-Step 1.5 (ACE-Music, MIT): local text-to-music with vocals on consumer GPUs; describe a mood, get a full soundtrack; commercial use allowed. (5) Lip-sync — NVIDIA Audio2Face-3D (SDK + UE5/Maya plugins MIT, training framework Apache-2.0, models NVIDIA Open Model License): feed any recorded dialogue line and get 3D facial animation (mesh deformation / blendshape weights) via the C++ SDK or the UE5 plugin — characters speak their lines without hand-keyed visemes. The meta-pattern: the agent session is the studio; each production discipline is exactly one open-source repo plugged into it, and any layer swaps without breaking the others. Same-round sibling: the @nategold.ai card ('Make a game inside Claude — the 5-repo stack') shares 4 of these 5 repos, differing in the fifth layer (MotionBricks for motion vs Audio2Face-3D here for lip-sync) — graded on its own content, not folded.",
+  "harvest_state": "filed",
+  "lane": "3D Lab",
+  "repo_url": "",
+  "source_collection": "Instagram — Research Ideaz",
+  "status": "on-deck",
+  "title": "The 5-repo Claude Code game studio, lip-sync variant — Game Studios, UnrealClaude, godot-mcp, ACE-Step 1.5, Audio2Face-3D",
+  "url": "https://www.instagram.com/reel/DfUrkdIk_-T/",
+  "verdict": "KEEP — a five-repo open-source stack for turning Claude Code into a game studio, every component verified real and permissively licensed: Claude-Code-Game-Studios (43,397 stars, MIT — the reel's '49 agents' claim is TRUE: 49 agent files + 75 skills), UnrealClaude, godot-mcp (7,105 stars, MIT), ACE-Step 1.5 (MIT), and NVIDIA Audio2Face-3D for dialogue lip-sync. Instagram Round 8 (@davidiya.co; repos recovered from the spoken track — the list itself is comment-gated and was NOT commented). Same-round sibling of the @nategold.ai 5-repo card: 4 of 5 repos shared, the fifth layer differs (Audio2Face-3D lip-sync here, MotionBricks motion there) — graded on its own content, not folded. Caveats: godot-mcp unmaintained since Apr 2026 with the CVE fixed in 0.1.1 (pin 0.1.1+); UnrealClaude's MIT is README claim-only, source-build only; ACE-Step's 'soundtrack in ~10 seconds' is the vendor's published range, not benchmarked here.",
+  "why": "One strong, permissively-licensed repo per pipeline layer with the agent session as the studio — and this variant completes the pipeline with dialogue-driven lip-sync, the layer the sibling list doesn't carry."
  }
 ];
       var rdFilters = { q: "", status: [], goesTo: [], lane: [], frame: [], collection: [], gradeMin: 0, sort: "rank", preset: null };
