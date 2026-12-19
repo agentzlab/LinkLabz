@@ -10585,6 +10585,75 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
   "verdict": "KEEP — a five-repo open-source stack for turning Claude Code into a game studio, every component verified real and permissively licensed: Claude-Code-Game-Studios (43,397 stars, MIT — the reel's '49 agents' claim is TRUE: 49 agent files + 75 skills), UnrealClaude, godot-mcp (7,105 stars, MIT), ACE-Step 1.5 (MIT), and NVIDIA Audio2Face-3D for dialogue lip-sync. Instagram Round 8 (@davidiya.co; repos recovered from the spoken track — the list itself is comment-gated and was NOT commented). Same-round sibling of the @nategold.ai 5-repo card: 4 of 5 repos shared, the fifth layer differs (Audio2Face-3D lip-sync here, MotionBricks motion there) — graded on its own content, not folded. Caveats: godot-mcp unmaintained since Apr 2026 with the CVE fixed in 0.1.1 (pin 0.1.1+); UnrealClaude's MIT is README claim-only, source-build only; ACE-Step's 'soundtrack in ~10 seconds' is the vendor's published range, not benchmarked here.",
   "why": "One strong, permissively-licensed repo per pipeline layer with the agent session as the studio — and this variant completes the pipeline with dialogue-driven lip-sync, the layer the sibling list doesn't carry."
  }
+,
+ {
+  "title": "x64dbg — the open-source Windows debugger, the dynamic half of the RE stack",
+  "url": "https://github.com/x64dbg/x64dbg",
+  "repo_url": "https://github.com/x64dbg/x64dbg",
+  "grade": 4.0,
+  "lane": "Dev Tools",
+  "frame": "harvest",
+  "goes_to": "Cursor · JonBeatz",
+  "status": "on-deck",
+  "date_added": "2026-12-18",
+  "batch": "2026-12-18-exe-vst-re",
+  "source_collection": "Trinity chat",
+  "harvest_state": "filed",
+  "verdict": "KEEP — an open-source user-mode debugger for Windows, optimized for reverse engineering and malware analysis: the standard free debugger, with a plugin ecosystem and scripting. 50,636 stars (GitHub metadata); license GPLv3 per the project (GitHub metadata reads NOASSERTION).",
+  "why": "Ghidra reads a binary frozen; x64dbg watches it run. For the EXE/VST questions Jon actually asks on Vader — what does this plugin do at load, where does it phone, why does it fail — the debugger is the half that answers behavior, and this is the one the whole field uses.",
+  "harvest_notes": "Harvest the PAIRING: static (Ghidra / zword) + dynamic (x64dbg) is the complete RE loop; neither alone settles a behavior question. Testable — Vader, when a real binary question needs it; not queued. Added 2026-12-18 at Jon's ask (Trinity chat, not a Raindrop sweep), completing the EXE/VST decompile stack beside the standing Ghidra card (2026-10-31-r15)."
+ },
+ {
+  "title": "Detect It Easy — the file-type and packer identifier, the first five minutes of any binary job",
+  "url": "https://github.com/horsicq/Detect-It-Easy",
+  "repo_url": "https://github.com/horsicq/Detect-It-Easy",
+  "grade": 4.0,
+  "lane": "Dev Tools",
+  "frame": "harvest",
+  "goes_to": "Cursor · JonBeatz",
+  "status": "on-deck",
+  "date_added": "2026-12-18",
+  "batch": "2026-12-18-exe-vst-re",
+  "source_collection": "Trinity chat",
+  "harvest_state": "filed",
+  "verdict": "KEEP — Detect It Easy (DIE) determines what a file actually is — compiler, linker, packer, protector, framework — for Windows, Linux and macOS binaries, from a large community signature database. 12,180 stars, MIT (GitHub metadata).",
+  "why": "Every teardown tonight started with triage: structure first, packer verdict second (SportzX's iJiami armor was an identification, not a decompile). DIE is that step for EXE/DLL/VST — it tells you what you're holding and whether the deep tools will even work, before you spend an hour finding out.",
+  "harvest_notes": "Harvest the TRIAGE-FIRST discipline: identify before you analyze; the identifier's verdict routes the job (native → Ghidra, .NET → ILSpy, packed → stop and reassess). Testable — Vader; not queued. Added 2026-12-18 at Jon's ask (Trinity chat, not a Raindrop sweep)."
+ },
+ {
+  "title": "Cutter — the graphical RE platform on Rizin, Ghidra's friendlier second chair",
+  "url": "https://github.com/rizinorg/cutter",
+  "repo_url": "https://github.com/rizinorg/cutter",
+  "grade": 3.5,
+  "lane": "Dev Tools",
+  "frame": "harvest",
+  "goes_to": "Cursor · JonBeatz",
+  "status": "on-deck",
+  "date_added": "2026-12-18",
+  "batch": "2026-12-18-exe-vst-re",
+  "source_collection": "Trinity chat",
+  "harvest_state": "filed",
+  "verdict": "KEEP — a free and open-source reverse engineering platform powered by the Rizin framework: disassembly, graph views, hex editing and decompiler integration in one visual workspace. 20,405 stars, GPL-3.0 (GitHub metadata).",
+  "why": "Ghidra is the engine of record but its interface is famously utilitarian; Cutter lays the same class of analysis out as graphs and widgets a human can browse. For Jon — who reads RE results more often than he drives the tools — this is the approachable face of the stack. Graded 3.5 on merit: capable and well-kept, but second chair to Ghidra in depth.",
+  "harvest_notes": "Harvest the WORKBENCH LESSON: the same engine in a browsable GUI is a different product for a non-specialist. Below the board's usual 4+ bar — added at Jon's explicit ask on 2026-12-18 to complete the comparison set (Trinity chat, not a Raindrop sweep). Testable — Vader; not queued."
+ },
+ {
+  "title": "ILSpy — the .NET decompiler, for the targets that turn out to be managed code",
+  "url": "https://github.com/icsharpcode/ILSpy",
+  "repo_url": "https://github.com/icsharpcode/ILSpy",
+  "grade": 4.0,
+  "lane": "Dev Tools",
+  "frame": "harvest",
+  "goes_to": "Cursor · JonBeatz",
+  "status": "on-deck",
+  "date_added": "2026-12-18",
+  "batch": "2026-12-18-exe-vst-re",
+  "source_collection": "Trinity chat",
+  "harvest_state": "filed",
+  "verdict": "KEEP — the open-source .NET decompiler: assemblies back to near-original C#, with PDB generation, ReadyToRun and metadata support, cross-platform. 27,361 stars, MIT (GitHub metadata).",
+  "why": "The one lane where decompilation comes back almost whole — managed code carries its names and structure into the binary, so ILSpy's output reads like source, not pseudocode. Most VSTs are native, but audio utilities, installers and companion apps are often .NET; when the identifier says managed, this is the tool.",
+  "harvest_notes": "Harvest the ROUTING: DIE identifies → ILSpy opens. The managed branch of the EXE/VST stack, and the standing reminder that 'decompile' means five different jobs depending on what the binary is. Testable — Vader; not queued. Added 2026-12-18 at Jon's ask (Trinity chat, not a Raindrop sweep)."
+ }
 ];
       var rdFilters = { q: "", status: [], goesTo: [], lane: [], frame: [], collection: [], gradeMin: 0, sort: "rank", preset: null };
       var rdVisibleCards = [];
