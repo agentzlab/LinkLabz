@@ -10654,6 +10654,24 @@ DONE = install + Cursor connect + one prototype + export verified + verdict + re
   "why": "The one lane where decompilation comes back almost whole — managed code carries its names and structure into the binary, so ILSpy's output reads like source, not pseudocode. Most VSTs are native, but audio utilities, installers and companion apps are often .NET; when the identifier says managed, this is the tool.",
   "harvest_notes": "Harvest the ROUTING: DIE identifies → ILSpy opens. The managed branch of the EXE/VST stack, and the standing reminder that 'decompile' means five different jobs depending on what the binary is. Testable — Vader; not queued. Added 2026-12-18 at Jon's ask (Trinity chat, not a Raindrop sweep)."
  }
+,
+ {
+  "title": "LoopCraft — an FL-style pattern DAW in pure Rust, agent-native with an MCP server",
+  "url": "https://github.com/storytold/loopcraft",
+  "repo_url": "https://github.com/storytold/loopcraft",
+  "grade": 4.0,
+  "lane": "Audio & Music",
+  "frame": "harvest",
+  "goes_to": "Cursor · JonBeatz",
+  "status": "on-deck",
+  "date_added": "2026-12-19",
+  "batch": "2026-12-19-loopcraft",
+  "source_collection": "Trinity chat",
+  "harvest_state": "filed",
+  "verdict": "KEEP — an open-source, pattern-based music workstation written from scratch in pure Rust: channel rack with step sequencer, piano roll, playlist and mixer (the FL Studio paradigm), 16 instruments, 33 effects, CLAP/VST3 hosting with per-plugin crash isolation, and a documented JSON project format. Early alpha by its own label; 822 commits, 7 releases, 288 stars, MIT OR Apache-2.0 (GitHub metadata: Apache-2.0).",
+  "why": "Jon asked what making his own DAW would take; this is a worked example of the focused answer, from the Craft Anything family — one Rust codebase covering the core loop end-to-end. Its numbers also read honest next to its sibling's launch spike: 288 organic stars against Craft Anything's 53,990 in seven weeks.",
+  "harvest_notes": "Harvest the AGENT-NATIVE DESIGN: every menu item and control is a named command, driven four ways off one command set — an MCP server, a CLI, .loopscript macros (recordable from your own actions, run as a single undo step), and a localhost JSON control channel; a repo test has an MCP client write, arrange, check and export a four-bar beat unaided. Plus: one renderer for playback AND export (what you hear is what you export), plugins isolated in their own processes so a crash drops only the plugin, crash recovery of unsaved work, undo covering everything. Study target for the reWavz scope question. Testable — Vader (build the demo, run the MCP beat test); not queued. Added 2026-12-19 at Jon's share (Trinity chat, not a Raindrop sweep)."
+ }
 ];
       var rdFilters = { q: "", status: [], goesTo: [], lane: [], frame: [], collection: [], gradeMin: 0, sort: "rank", preset: null };
       var rdVisibleCards = [];
